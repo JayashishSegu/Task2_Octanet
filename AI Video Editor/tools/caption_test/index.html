@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="te">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans Telugu";
+        src: url("./assets/fonts/NotoSansTelugu.ttf") format("truetype");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      :root {
+        --ground: #0b0d12;
+        --ink: #ffffff;
+        --key: #ffd21e;
+        --font-display: "Noto Sans Telugu", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden; background: var(--ground);
+      }
+      #root { width: 100%; height: 100%; position: relative; font-family: var(--font-display); }
+      .layer { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }
+      .badge { top: 300px; }
+      .badge {
+        font-size: 44px; font-weight: 700; letter-spacing: 0.04em;
+        color: #0b0d12; background: var(--key);
+        padding: 16px 36px; border-radius: 999px;
+      }
+      #caption { top: 760px; }
+      #caption {
+        color: var(--ink);
+        font-size: 128px; font-weight: 800; line-height: 1.25;
+        text-align: center; max-width: 920px;
+        -webkit-text-stroke: 10px #000;
+        paint-order: stroke fill;
+        text-shadow: 0 10px 30px rgba(0,0,0,.55);
+      }
+      #caption .key { color: var(--key); }
+      .cta { top: 1500px; }
+      .cta {
+        font-size: 52px; font-weight: 700; color: #0b0d12;
+        background: #ffffff; padding: 20px 52px; border-radius: 999px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2"
+         data-width="1080" data-height="1920">
+      <div class="badge layer clip" data-start="0" data-duration="2" data-track-index="0">తెలుగు 3D రీల్స్</div>
+      <h1 id="caption" class="layer clip" data-start="0" data-duration="2" data-track-index="1">
+        సెటప్ <span class="key">పూర్తి</span> అయ్యింది
+      </h1>
+      <div class="cta layer clip" data-start="0" data-duration="2" data-track-index="2">ఇప్పుడే ఫాలో చేయండి</div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".badge", { opacity: 0, yPercent: -30 }, { opacity: 1, yPercent: 0, duration: 0.3, ease: "power4.out" }, 0);
+      tl.fromTo("#caption", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2)" }, 0.12);
+      tl.fromTo(".cta", { opacity: 0, yPercent: 40 }, { opacity: 1, yPercent: 0, duration: 0.3, ease: "power4.out" }, 0.3);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

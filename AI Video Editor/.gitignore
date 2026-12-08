@@ -1,0 +1,15 @@
+# Downloaded CC0 assets - re-fetch with: python tools/fetch_assets.py
+2_assets/polyhaven/
+2_assets/kenney/
+2_assets/voice/
+2_assets/music/
+
+# Renders and finished reels (only the two setup proofs are kept)
+3_exports/*
+!3_exports/test.png
+!3_exports/caption_test.png
+
+# HyperFrames working files
+node_modules/
+.hyperframes/
+tools/caption_test/assets/fonts/
